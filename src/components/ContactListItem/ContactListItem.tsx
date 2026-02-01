@@ -1,8 +1,8 @@
-import { Contact } from '../../types';
-import { Button, Card, Row, Col } from 'react-bootstrap';
-import { CrossIcon } from '../icons/CrossIcon';
+import { Contact } from "../../types";
+import { Button, Card, Row, Col } from "react-bootstrap";
+import { CrossIcon } from "../icons/CrossIcon";
 
-import style from './ContactListItem.module.scss';
+import style from "./ContactListItem.module.scss";
 
 interface Props {
   contact: Contact;
@@ -22,22 +22,37 @@ export const ContactListItem = ({ contact, onEdit, onDelete }: Props) => {
             </div>
             <div className="mb-2">
               <small className="text-muted">Имя</small>
-              <div className={`${style.contactTitle} fw-bold`}>{contact.value}</div>
+              <div className={`${style.contactTitle} fw-bold`}>
+                {contact.value}
+              </div>
             </div>
 
             <div className="mb-2">
               <small className="text-muted">Описание</small>
               <div className={`${style.contactDescr} text-muted`}>
-                {contact.description && contact.description.length > 0 ? contact.description : <span className="text-muted">—</span>}
+                {contact.description && contact.description.length > 0 ? (
+                  contact.description
+                ) : (
+                  <span className="text-muted">—</span>
+                )}
               </div>
             </div>
           </Col>
 
           <Col xs="auto" className="d-flex gap-2">
-            <Button variant="outline-primary" size="sm" onClick={() => onEdit(contact)}>
+            <Button
+              variant="outline-primary"
+              size="sm"
+              onClick={() => onEdit(contact)}
+            >
               Изменить
             </Button>
-            <Button className="d-flex align-items-center" variant="outline-danger" size="sm" onClick={() => onDelete(contact.id)}>
+            <Button
+              className="d-flex align-items-center"
+              variant="outline-danger"
+              size="sm"
+              onClick={() => onDelete(contact.id)}
+            >
               <CrossIcon />
             </Button>
           </Col>
