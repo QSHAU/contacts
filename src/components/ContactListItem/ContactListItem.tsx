@@ -33,7 +33,9 @@ export const ContactListItem = ({ contact, onEdit, onDelete }: Props) => {
                 {contact.description && contact.description.length > 0 ? (
                   contact.description
                 ) : (
-                  <span className="text-muted">—</span>
+                  <span className="text-muted">
+                    Описание отсутствует
+                  </span>
                 )}
               </div>
             </div>
